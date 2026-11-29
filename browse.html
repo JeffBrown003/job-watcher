@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Watcher — Browse</title>
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+  <main>
+    <div class="banner" id="banner"></div>
+    <div class="page-head">
+      <h1>Browse open postings</h1>
+      <div class="muted"><span id="count">loading…</span></div>
+    </div>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label>Postings</label>
+          <div class="seg" role="group" aria-label="Role">
+            <button type="button" id="role-in" class="on">My role (FP&amp;A)</button>
+            <button type="button" id="role-all">All</button>
+          </div>
+        </div>
+        <div>
+          <label for="q">Search titles</label>
+          <input type="search" id="q" placeholder="e.g. senior, revenue, treasury">
+        </div>
+        <div>
+          <label for="employer">Employer</label>
+          <select id="employer"><option value="">All employers</option></select>
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <select id="location"><option value="">All locations</option></select>
+        </div>
+        <div>
+          <label for="days">Days open</label>
+          <select id="days">
+            <option value="">Any</option>
+            <option value="0-7">0–7 days</option>
+            <option value="8-30">8–30 days</option>
+            <option value="31-99999">31+ days</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by first seen</label>
+          <select id="sort">
+            <option value="desc">Newest first</option>
+            <option value="asc">Oldest first</option>
+          </select>
+        </div>
+        <div>
+          <label>Shortlist</label>
+          <label class="check"><input type="checkbox" id="starred"> Starred only (<span id="star-count">0</span>)</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Title</th><th>Employer</th><th>Location</th><th>First seen</th><th class="num">Days open</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button class="btn more" id="more" hidden>Show more</button>
+    </section>
+  </main>
+  <footer>Days open = days from first seen to the last run. ★ saves a posting to your shortlist on this device.</footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (async () => {
+    const KEY = "jobwatcher.shortlist";
+    const PAGE = 200;
+    const $ = id => document.getElementById(id);
+    let shortlist;
+    try { shortlist = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { shortlist = new Set(); }
+    const saveShortlist = () => { try { localStorage.setItem(KEY, JSON.stringify([...shortlist])); } catch {} };
+
+    let state = { role: "in", limit: PAGE };
+    let open = [];
+
+    try {
+      const { history, lastRun } = await JW.loadData();
+      JW.offlineNotice();
+      open = history.filter(r => r.status === "open").map(r => ({ ...r, days: JW.daysBetween(r.first_seen, lastRun) }));
+    } catch (err) { JW.showError(err); return; }
+
+    const fill = (sel, values) => {
+      [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b))
+        .forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${JW.esc(v)}</option>`));
+    };
+    fill($("employer"), open.map(r => r.employer));
+    fill($("location"), open.map(r => r.location));
+
+    function render() {
+      const q = $("q").value.trim().toLowerCase();
+      const emp = $("employer").value, loc = $("location").value;
+      const [dMin, dMax] = $("days").value ? $("days").value.split("-").map(Number) : [null, null];
+      const starredOnly = $("starred").checked;
+      let rows = open.filter(r =>
+        (state.role === "all" || r.in_role) &&
+        (!q || r.title.toLowerCase().includes(q)) &&
+        (!emp || r.employer === emp) &&
+        (!loc || r.location === loc) &&
+        (dMin === null || (r.days >= dMin && r.days <= dMax)) &&
+        (!starredOnly || shortlist.has(r.posting_id)));
+      const dir = $("sort").value === "asc" ? 1 : -1;
+      rows.sort((a, b) => dir * a.first_seen.localeCompare(b.first_seen) || a.title.localeCompare(b.title));
+
+      $("count").textContent = `${rows.length.toLocaleString()} open posting${rows.length === 1 ? "" : "s"}` +
+        (state.role === "in" ? " in my role" : "");
+      $("star-count").textContent = shortlist.size;
+      const shown = rows.slice(0, state.limit);
+      $("rows").innerHTML = shown.length ? shown.map(r => {
+        const on = shortlist.has(r.posting_id);
+        return `<tr class="job-row">
+          <td><button class="star${on ? " on" : ""}" data-id="${JW.esc(r.posting_id)}" aria-pressed="${on}"
+               title="${on ? "Remove from" : "Add to"} shortlist">${on ? "★" : "☆"}</button></td>
+          <td class="title"><a href="${JW.esc(JW.safeUrl(r.url))}" target="_blank" rel="noopener">${JW.esc(r.title)}</a>
+            ${r.in_role ? ' <span class="badge role">FP&amp;A</span>' : ""}</td>
+          <td>${JW.esc(r.employer)}</td>
+          <td>${JW.esc(r.location)}</td>
+          <td>${JW.fmtDate(r.first_seen)}${r.first_run ? ' <span class="muted small" title="Already open when watching started">(or earlier)</span>' : ""}</td>
+          <td class="num">${r.days}</td>
+          <td><a class="apply" href="${JW.esc(JW.safeUrl(r.url))}" target="_blank" rel="noopener">Apply</a></td>
+        </tr>`;
+      }).join("") : '<tr><td colspan="7" class="empty">No postings match these filters.</td></tr>';
+      $("more").hidden = rows.length <= state.limit;
+    }
+
+    const reset = () => { state.limit = PAGE; render(); };
+    $("role-in").onclick = () => { state.role = "in"; $("role-in").classList.add("on"); $("role-all").classList.remove("on"); reset(); };
+    $("role-all").onclick = () => { state.role = "all"; $("role-all").classList.add("on"); $("role-in").classList.remove("on"); reset(); };
+    ["q", "employer", "location", "days", "sort", "starred"].forEach(id => $(id).addEventListener("input", reset));
+    $("more").onclick = () => { state.limit += PAGE; render(); };
+    $("rows").addEventListener("click", e => {
+      const b = e.target.closest(".star");
+      if (!b) return;
+      const id = b.dataset.id;
+      shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id);
+      saveShortlist();
+      render();
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
