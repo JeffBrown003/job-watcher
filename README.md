@@ -132,7 +132,7 @@ when offline.
 | `tests/__init__.py` | Package marker for tests |
 | `pytest.ini` | Pytest configuration |
 | `requirements.txt` | Test dependency (pytest) |
-| `.github/workflows/daily.yml` | Scheduled daily run (13:17 UTC) + manual trigger; commits `data/` |
+| `.github/workflows/daily.yml` | Scheduled daily run (13:17 UTC, backup 21:43 UTC) + manual trigger; commits `data/` |
 | `.github/workflows/tests.yml` | Runs pytest on every push |
 | `data/raw/<date>/<source>.json.gz` | Raw board responses, one file per successful source per day |
 | `data/runs/<date>.json` | Result of every source for each day's latest run |
