@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Watcher — Market</title>
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+  <main>
+    <div class="banner" id="banner"></div>
+    <div class="page-head">
+      <h1>Market report</h1>
+      <div class="muted" id="sub">Every number on this page is computed in your browser from <a href="data/history.csv">data/history.csv</a>.</div>
+    </div>
+
+    <section class="card finding" id="sec-new">
+      <h2 id="h-new">New postings per day</h2>
+      <p id="p-new"></p>
+      <div class="chart-box"><canvas id="c-new"></canvas></div>
+    </section>
+
+    <section class="card finding" id="sec-removed">
+      <h2 id="h-removed">Removed postings per day</h2>
+      <p id="p-removed"></p>
+      <div class="chart-box"><canvas id="c-removed"></canvas></div>
+    </section>
+
+    <section class="card finding" id="sec-employer">
+      <h2 id="h-employer">Open postings per employer</h2>
+      <p id="p-employer"></p>
+      <div class="chart-box tall"><canvas id="c-employer"></canvas></div>
+    </section>
+
+    <section class="card finding" id="sec-days">
+      <h2 id="h-days">Days open</h2>
+      <p id="p-days"></p>
+      <div class="chart-box"><canvas id="c-days"></canvas></div>
+    </section>
+
+    <section class="card finding" id="sec-share">
+      <h2 id="h-share">Share removed within seven days</h2>
+      <p id="p-share"></p>
+      <div class="chart-box"><canvas id="c-share"></canvas></div>
+    </section>
+
+    <section class="card finding" id="sec-loc">
+      <h2 id="h-loc">Top locations among open postings</h2>
+      <p id="p-loc"></p>
+      <div class="chart-box tall"><canvas id="c-loc"></canvas></div>
+    </section>
+  </main>
+  <footer>“First-run” postings were already open when watching began, so their start date is unknown; they are left out of new-per-day, days open and the seven-day share.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+  (async () => {
+    const $ = id => document.getElementById(id);
+    const nf = new Intl.NumberFormat();
+    const pct = x => (100 * x).toFixed(1) + "%";
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const C = { accent: css("--accent"), accent2: css("--accent-2"), muted: css("--muted"), border: css("--border"), text: css("--text"), star: css("--star") };
+    if (window.Chart) {
+      Chart.defaults.color = C.muted;
+      Chart.defaults.borderColor = C.border;
+      Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+      Chart.defaults.maintainAspectRatio = false;
+    }
+    const set = (id, h, p) => { $("h-" + id).textContent = h; $("p-" + id).textContent = p; };
+    const chart = (id, cfg) => window.Chart ? new Chart($(id), cfg) : null;
+    const count = (arr, key) => arr.reduce((m, r) => (m.set(key(r), (m.get(key(r)) || 0) + 1), m), new Map());
+    const median = xs => {
+      if (!xs.length) return null;
+      const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    };
+
+    let history, lastRun;
+    try { ({ history, lastRun } = await JW.loadData()); JW.offlineNotice(); }
+    catch (err) { JW.showError(err); return; }
+
+    const firstDay = history.reduce((m, r) => (!m || r.first_seen < m ? r.first_seen : m), "");
+    const days = firstDay ? JW.dateRange(firstDay, lastRun) : [];
+    const labels = days.map(JW.fmtDate);
+    $("sub").insertAdjacentHTML("beforeend",
+      ` History covers <strong>${days.length}</strong> day(s), ${JW.fmtDate(firstDay)} – ${JW.fmtDate(lastRun)}, and <strong>${nf.format(history.length)}</strong> postings.`);
+
+    // 1. New postings per day (excluding first-run postings), all and in role
+    const notFirst = history.filter(r => !r.first_run);
+    const newAll = count(notFirst, r => r.first_seen);
+    const newRole = count(notFirst.filter(r => r.in_role), r => r.first_seen);
+    const newAllS = days.map(d => newAll.get(d) || 0), newRoleS = days.map(d => newRole.get(d) || 0);
+    const totNew = newAllS.reduce((a, b) => a + b, 0), totNewRole = newRoleS.reduce((a, b) => a + b, 0);
+    const tracked = Math.max(days.length - 1, 0); // the first day has no "new" postings by definition
+    set("new",
+      totNew ? `About ${nf.format(Math.round(totNew / Math.max(tracked, 1)))} new postings appear per day; ${nf.format(totNewRole)} of ${nf.format(totNew)} were FP&A roles`
+             : "No new postings yet — the first day only records what was already open",
+      `Postings first seen on each day, leaving out first-run postings (those already open the first time a source was read). ` +
+      `Across ${tracked} day(s) after the first, ${nf.format(totNew)} new postings appeared at the watched employers, ` +
+      `${nf.format(totNewRole)} (${totNew ? pct(totNewRole / totNew) : "0%"}) of them in the Financial Analyst / FP&A role.`);
+    chart("c-new", { type: "bar", data: { labels, datasets: [
+      { label: "All postings", data: newAllS, backgroundColor: C.accent, yAxisID: "y" },
+      { label: "My role (FP&A)", data: newRoleS, backgroundColor: C.star, yAxisID: "y" },
+    ] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+
+    // 2. Removed postings per day
+    const rem = count(history.filter(r => r.removed_date), r => r.removed_date);
+    const remS = days.map(d => rem.get(d) || 0);
+    const totRem = remS.reduce((a, b) => a + b, 0);
+    const peakIdx = remS.indexOf(Math.max(...remS, 0));
+    set("removed",
+      totRem ? `${nf.format(totRem)} postings have been taken down, most on ${labels[peakIdx]} (${nf.format(remS[peakIdx])})`
+             : "No postings have been removed yet",
+      `Postings whose removed date falls on each day — the source still had a board file that day but no longer listed the posting. ` +
+      `A posting that comes back is counted again only if it is removed again later.`);
+    chart("c-removed", { type: "bar", data: { labels, datasets: [
+      { label: "Removed", data: remS, backgroundColor: C.accent2 },
+    ] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+
+    // 3. Open postings per employer as of the last run
+    const open = history.filter(r => r.status === "open");
+    const byEmp = [...count(open, r => r.employer)].sort((a, b) => b[1] - a[1]);
+    const roleByEmp = count(open.filter(r => r.in_role), r => r.employer);
+    const topEmp = byEmp[0] || ["—", 0];
+    set("employer",
+      `${topEmp[0]} has the most open postings (${nf.format(topEmp[1])} of ${nf.format(open.length)})`,
+      `Open postings at each employer as of the last run (${JW.fmtDate(lastRun)}). Some boards are read with a search term ` +
+      `(Walmart, Mercy, CVS Health), so their counts cover only matching postings. The gold bar shows postings in my role.`);
+    chart("c-employer", { type: "bar", data: { labels: byEmp.map(e => e[0]), datasets: [
+      { label: "All open", data: byEmp.map(e => e[1]), backgroundColor: C.accent },
+      { label: "My role (FP&A)", data: byEmp.map(e => roleByEmp.get(e[0]) || 0), backgroundColor: C.star },
+    ] }, options: { indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+
+    // 4. Days open: removed, non-first-run postings: removed_date - first_seen; report median
+    const durations = history.filter(r => r.removed_date && !r.first_run).map(r => JW.daysBetween(r.first_seen, r.removed_date));
+    const med = median(durations);
+    const maxD = durations.length ? Math.max(...durations) : 0;
+    const hist = Array.from({ length: maxD + 1 }, (_, d) => durations.filter(x => x === d).length);
+    set("days",
+      med === null ? "No completed postings with a known start date yet"
+                   : `A posting stays open a median of ${med} day${med === 1 ? "" : "s"}`,
+      `For postings that have been removed and were not first-run postings, days open = removed date − first-seen date. ` +
+      (med === null ? "This fills in once postings first seen after the first run are taken down."
+                    : `Based on ${nf.format(durations.length)} postings; the chart shows how many lasted each number of days.`));
+    chart("c-days", { type: "bar", data: { labels: hist.map((_, d) => `${d}d`), datasets: [
+      { label: "Postings", data: hist, backgroundColor: C.accent },
+    ] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { title: { display: true, text: "Days open" } } } } });
+
+    // 5. Share removed within seven days
+    const eligible = history.filter(r => !r.first_run && JW.daysBetween(r.first_seen, lastRun) >= 7);
+    const quick = eligible.filter(r => r.removed_date && JW.daysBetween(r.first_seen, r.removed_date) <= 7).length;
+    const share = eligible.length ? quick / eligible.length : null;
+    set("share",
+      share === null ? "Not enough history yet to measure the seven-day share"
+                     : `${pct(share)} of postings are taken down within a week`,
+      `Among postings that are not first-run postings and were first seen at least seven days before the last run ` +
+      `(${nf.format(eligible.length)} postings), the share whose removed date is seven days or less after the first-seen date` +
+      (share === null ? ". This needs at least eight days of history." : ` (${nf.format(quick)} postings).`));
+    chart("c-share", { type: "doughnut", data: {
+      labels: ["Removed within 7 days", "Still open or open longer"],
+      datasets: [{ data: [quick, eligible.length - quick], backgroundColor: [C.accent2, C.accent], borderColor: "transparent" }],
+    } });
+
+    // 6. Top locations among open postings
+    const locs = [...count(open.filter(r => r.location), r => r.location)].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const topLoc = locs[0] || ["—", 0];
+    set("loc",
+      `${topLoc[0]} leads with ${nf.format(topLoc[1])} open postings`,
+      `The ten most common location values among open postings. Workday boards report multi-site jobs as “N Locations”, ` +
+      `and remote roles appear as “Remote” where the employer labels them that way.`);
+    chart("c-loc", { type: "bar", data: { labels: locs.map(l => l[0]), datasets: [
+      { label: "Open postings", data: locs.map(l => l[1]), backgroundColor: C.accent },
+    ] }, options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  })();
+  </script>
+</body>
+</html>
