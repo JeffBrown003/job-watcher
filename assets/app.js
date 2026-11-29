@@ -6,7 +6,32 @@ const JW = (() => {
     ["index.html", "Today"],
     ["browse.html", "Browse"],
     ["market.html", "Market"],
+    ["tracker.html", "My Tracker"],
   ];
+
+  // ---------- shortlist + application tracker (stored in this browser) ----------
+  const SL_KEY = "jobwatcher.shortlist", TR_KEY = "jobwatcher.tracker";
+  const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+  const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const shortlist = () => new Set(readJSON(SL_KEY, []));
+  const tracker = () => readJSON(TR_KEY, {});
+  const snap = r => r ? { posting_id: r.posting_id, title: r.title, employer: r.employer, location: r.location, url: r.url, in_role: r.in_role } : undefined;
+  function track(id, row) {
+    const sl = shortlist(); sl.add(id); writeJSON(SL_KEY, [...sl]);
+    const tr = tracker();
+    tr[id] = { status: "saved", interest: 0, deadline: "", notes: "", saved: new Date().toISOString().slice(0, 10), ...tr[id], snapshot: snap(row) || (tr[id] || {}).snapshot };
+    writeJSON(TR_KEY, tr);
+  }
+  function untrack(id) {
+    const sl = shortlist(); sl.delete(id); writeJSON(SL_KEY, [...sl]);
+    const tr = tracker(); delete tr[id]; writeJSON(TR_KEY, tr);
+  }
+  function updateTracked(id, patch, row) {
+    if (!shortlist().has(id)) track(id, row);
+    const tr = tracker();
+    tr[id] = { ...tr[id], ...patch };
+    writeJSON(TR_KEY, tr);
+  }
 
   function renderNav() {
     const here = location.pathname.split("/").pop() || "index.html";
@@ -225,5 +250,5 @@ const JW = (() => {
   window.addEventListener("offline", offlineNotice);
 
   return { loadData, parseCSV, daysBetween, dateRange, fmtDate, esc, safeUrl, showError, offlineNotice, toMs,
-           countUp, burst, toast, reduced };
+           countUp, burst, toast, reduced, shortlist, tracker, track, untrack, updateTracked };
 })();
