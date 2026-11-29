@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Watcher — My Tracker</title>
+  <meta name="theme-color" content="#070a14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+  <main>
+    <div class="banner" id="banner"></div>
+
+    <section class="hero">
+      <div class="eyebrow">◉ My application tracker</div>
+      <h1>Your <span class="grad-text">job hunt HQ</span></h1>
+      <p>Every posting you ★ star lands here. Track its status, apply-by date, how interested you are, and notes.
+         Saved privately in this browser on this device.</p>
+      <div class="emoji">🎯</div>
+    </section>
+
+    <section class="pipeline" id="pipeline"></section>
+
+    <div class="ticker urgent" id="urgent" hidden><div class="ticker-track" id="urgent-track"></div></div>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="deadline">Apply-by date (soonest first)</option>
+            <option value="interest">Interest (highest first)</option>
+            <option value="status">Status</option>
+            <option value="saved">Date saved (newest first)</option>
+          </select>
+        </div>
+        <div>
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="title, employer, notes">
+        </div>
+        <div>
+          <label>Backup</label>
+          <button class="btn" id="export" type="button">⬇ Export CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracker-grid" id="list"></section>
+  </main>
+  <footer>Tip: star postings on the <a href="browse.html">Browse</a> page to add them here. Your tracker is stored only in this browser.</footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+  (async () => {
+    const $ = id => document.getElementById(id);
+    const STATUSES = [
+      ["saved", "Saved", "🔖"], ["applying", "Preparing", "✍️"], ["applied", "Applied", "📨"],
+      ["interview", "Interviewing", "🎤"], ["offer", "Offer", "🎉"], ["rejected", "Rejected", "🚫"],
+      ["withdrawn", "Not pursuing", "🙅"],
+    ];
+    const SLABEL = Object.fromEntries(STATUSES.map(([k, l, e]) => [k, `${e} ${l}`]));
+    const SORDER = Object.fromEntries(STATUSES.map(([k], i) => [k, i]));
+    let filterStatus = "";
+
+    let byId = new Map(), lastRun = "";
+    try {
+      const data = await JW.loadData();
+      JW.offlineNotice();
+      byId = new Map(data.history.map(r => [r.posting_id, r]));
+      lastRun = data.lastRun;
+    } catch (err) { JW.showError(err); }
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    function rows() {
+      const sl = JW.shortlist(), tr = JW.tracker();
+      return [...sl].map(id => {
+        const t = tr[id] || {};
+        const h = byId.get(id) || t.snapshot || { posting_id: id, title: "(posting no longer in history)", employer: "", location: "", url: "" };
+        return { id, h, t: { status: "saved", interest: 0, deadline: "", notes: "", saved: "", ...t } };
+      });
+    }
+
+    function deadlineChip(d) {
+      if (!d) return '<span class="chip">No apply-by date</span>';
+      const n = JW.daysBetween(today, d);
+      if (n < 0) return `<span class="chip hot">⏰ ${-n} day${n === -1 ? "" : "s"} overdue</span>`;
+      if (n === 0) return '<span class="chip hot pulse">🔥 Due today</span>';
+      if (n <= 3) return `<span class="chip hot">🔥 Due in ${n} day${n === 1 ? "" : "s"}</span>`;
+      if (n <= 7) return `<span class="chip warn">⏳ Due in ${n} days</span>`;
+      return `<span class="chip">📅 Due in ${n} days</span>`;
+    }
+
+    function renderPipeline(all) {
+      const counts = Object.fromEntries(STATUSES.map(([k]) => [k, 0]));
+      all.forEach(r => counts[r.t.status] = (counts[r.t.status] || 0) + 1);
+      $("pipeline").innerHTML =
+        `<button class="pipe${filterStatus === "" ? " on" : ""}" data-s=""><span class="e">📋</span><span class="n">${all.length}</span><span class="l">All saved</span></button>` +
+        STATUSES.map(([k, l, e]) =>
+          `<button class="pipe s-${k}${filterStatus === k ? " on" : ""}" data-s="${k}"><span class="e">${e}</span><span class="n">${counts[k]}</span><span class="l">${l}</span></button>`).join("");
+
+      const urgent = all.filter(r => r.t.deadline && !["applied", "interview", "offer", "rejected", "withdrawn"].includes(r.t.status)
+        && JW.daysBetween(today, r.t.deadline) <= 7).sort((a, b) => a.t.deadline.localeCompare(b.t.deadline));
+      if (urgent.length) {
+        const html = urgent.map(r => `<a href="${JW.esc(JW.safeUrl(r.h.url))}" target="_blank" rel="noopener">⏰ <b>${JW.esc(JW.fmtDate(r.t.deadline))}</b> · ${JW.esc(r.h.employer)} · ${JW.esc(r.h.title)}</a>`).join("");
+        $("urgent-track").innerHTML = html + html;
+        $("urgent-track").style.setProperty("--dur", Math.max(25, urgent.length * 8) + "s");
+        $("urgent").hidden = false;
+      } else $("urgent").hidden = true;
+    }
+
+    function render() {
+      const all = rows();
+      renderPipeline(all);
+      const q = $("q").value.trim().toLowerCase();
+      let list = all.filter(r => (!filterStatus || r.t.status === filterStatus) &&
+        (!q || `${r.h.title} ${r.h.employer} ${r.t.notes}`.toLowerCase().includes(q)));
+      const s = $("sort").value;
+      list.sort((a, b) =>
+        s === "interest" ? (b.t.interest - a.t.interest) :
+        s === "status" ? (SORDER[a.t.status] - SORDER[b.t.status]) :
+        s === "saved" ? (b.t.saved || "").localeCompare(a.t.saved || "") :
+        ((a.t.deadline || "9999") .localeCompare(b.t.deadline || "9999")));
+
+      if (!all.length) {
+        $("list").innerHTML = `<div class="card empty-state"><div class="big">🌟</div><h2>No saved jobs yet</h2>
+          <p class="muted">Head to <a href="browse.html">Browse</a> and tap ☆ on any posting — it will appear here, ready to track.</p></div>`;
+        return;
+      }
+      $("list").innerHTML = list.map(({ id, h, t }) => {
+        const gone = h.status === "removed";
+        const eid = JW.esc(id);
+        return `<article class="card job s-${t.status}" data-id="${eid}">
+          <div class="job-head">
+            <div>
+              <div class="job-title"><a href="${JW.esc(JW.safeUrl(h.url))}" target="_blank" rel="noopener">${JW.esc(h.title)}</a>
+                ${h.in_role ? '<span class="badge role">★ FP&amp;A</span>' : ""}</div>
+              <div class="muted small">${JW.esc(h.employer)}${h.location ? " · " + JW.esc(h.location) : ""}
+                ${h.first_seen ? " · first seen " + JW.fmtDate(h.first_seen) : ""}</div>
+              ${gone ? `<div class="chip hot" style="margin-top:6px">⚠️ Taken down by the employer on ${JW.fmtDate(h.removed_date)}</div>` : ""}
+            </div>
+            <button class="icon-btn" data-act="remove" title="Remove from tracker" aria-label="Remove from tracker">✕</button>
+          </div>
+          <div class="job-fields">
+            <div>
+              <label>Status</label>
+              <select data-f="status">${STATUSES.map(([k]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${SLABEL[k]}</option>`).join("")}</select>
+            </div>
+            <div>
+              <label>Apply-by date</label>
+              <input type="date" data-f="deadline" value="${JW.esc(t.deadline)}">
+            </div>
+            <div>
+              <label>Interest</label>
+              <div class="interest" role="radiogroup" aria-label="Interest">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="flame${n <= t.interest ? " on" : ""}" data-interest="${n}" aria-label="${n} of 5">🔥</button>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="job-deadline">${deadlineChip(t.deadline)}${t.saved ? `<span class="chip">🔖 Saved ${JW.fmtDate(t.saved)}</span>` : ""}</div>
+          <label class="notes-label">Notes</label>
+          <textarea data-f="notes" rows="2" placeholder="Contacts, referral, salary range, next steps…">${JW.esc(t.notes)}</textarea>
+          <div class="job-foot">
+            <span class="muted small saved-hint" aria-live="polite"></span>
+            ${h.url ? `<a class="apply" href="${JW.esc(JW.safeUrl(h.url))}" target="_blank" rel="noopener">Apply ↗</a>` : ""}
+          </div>
+        </article>`;
+      }).join("") || '<div class="card empty">No saved jobs match.</div>';
+    }
+
+    function save(id, patch, card, quiet) {
+      const snap = byId.get(id);
+      JW.updateTracked(id, patch, snap);
+      if (card) {
+        const hint = card.querySelector(".saved-hint");
+        if (hint) { hint.textContent = "✓ Saved"; clearTimeout(hint._t); hint._t = setTimeout(() => hint.textContent = "", 1400); }
+      }
+      if (!quiet) render();
+    }
+
+    $("pipeline").addEventListener("click", e => {
+      const b = e.target.closest(".pipe"); if (!b) return;
+      filterStatus = b.dataset.s; render();
+    });
+    $("list").addEventListener("change", e => {
+      const card = e.target.closest(".job"); if (!card) return;
+      const f = e.target.dataset.f; if (!f || f === "notes") return;
+      save(card.dataset.id, { [f]: e.target.value }, card);
+      if (f === "status" && e.target.value === "offer") { JW.burst(e.target, ["🎉", "🥳", "✨", "💰", "⭐"]); JW.toast("🎉 Congratulations!"); }
+      else if (f === "status" && e.target.value === "applied") JW.toast("📨 Nice — application logged");
+    });
+    $("list").addEventListener("input", e => {
+      if (e.target.dataset.f !== "notes") return;
+      const card = e.target.closest(".job");
+      clearTimeout(e.target._t);
+      e.target._t = setTimeout(() => save(card.dataset.id, { notes: e.target.value }, card, true), 400);
+    });
+    $("list").addEventListener("click", e => {
+      const card = e.target.closest(".job"); if (!card) return;
+      const fl = e.target.closest(".flame");
+      if (fl) {
+        const n = Number(fl.dataset.interest), cur = rows().find(r => r.id === card.dataset.id)?.t.interest || 0;
+        save(card.dataset.id, { interest: n === cur ? 0 : n }, card);
+        if (n === 5 && cur !== 5) JW.burst(fl, ["🔥", "✨", "💥"]);
+        return;
+      }
+      if (e.target.closest('[data-act="remove"]')) {
+        JW.untrack(card.dataset.id);
+        JW.toast("Removed from your tracker");
+        render();
+      }
+    });
+    ["sort", "q"].forEach(id => $(id).addEventListener("input", render));
+
+    $("export").onclick = () => {
+      const cols = ["employer", "title", "location", "status", "deadline", "interest", "notes", "saved", "url"];
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [cols.join(",")].concat(rows().map(({ h, t }) =>
+        [h.employer, h.title, h.location, SLABEL[t.status].replace(/^\S+\s/, ""), t.deadline, t.interest, t.notes, t.saved, h.url].map(q).join(",")));
+      const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `job-tracker-${today}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // Service worker: network first, cache fallback, so the site opens offline with the last data it loaded.
-const CACHE = "job-watcher-v2";
+const CACHE = "job-watcher-v3";
 const SHELL = [
-  "./", "index.html", "browse.html", "market.html",
+  "./", "index.html", "browse.html", "market.html", "tracker.html",
   "assets/style.css", "assets/app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png",
   "data/status.json", "data/history.csv",
