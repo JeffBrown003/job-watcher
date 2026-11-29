@@ -1,0 +1,138 @@
+{
+  "run_time": "2026-11-29T16:33:02Z",
+  "first_run_date": "2026-11-29",
+  "days_with_success": 1,
+  "open": 8556,
+  "new_today": 0,
+  "removed_today": 0,
+  "sources": [
+    {
+      "name": "walmart",
+      "employer": "Walmart",
+      "ats": "workday",
+      "ok": true,
+      "count": 527,
+      "error": ""
+    },
+    {
+      "name": "tyson",
+      "employer": "Tyson Foods",
+      "ats": "workday",
+      "ok": true,
+      "count": 694,
+      "error": ""
+    },
+    {
+      "name": "jbhunt",
+      "employer": "J.B. Hunt",
+      "ats": "workday",
+      "ok": true,
+      "count": 405,
+      "error": ""
+    },
+    {
+      "name": "simmons",
+      "employer": "Simmons Bank",
+      "ats": "workday",
+      "ok": true,
+      "count": 145,
+      "error": ""
+    },
+    {
+      "name": "arkbluecross",
+      "employer": "Arkansas Blue Cross Blue Shield",
+      "ats": "workday",
+      "ok": true,
+      "count": 18,
+      "error": ""
+    },
+    {
+      "name": "archildrens",
+      "employer": "Arkansas Children's",
+      "ats": "workday",
+      "ok": true,
+      "count": 222,
+      "error": ""
+    },
+    {
+      "name": "uams",
+      "employer": "UAMS",
+      "ats": "workday",
+      "ok": true,
+      "count": 296,
+      "error": ""
+    },
+    {
+      "name": "mercy",
+      "employer": "Mercy",
+      "ats": "workday",
+      "ok": true,
+      "count": 24,
+      "error": ""
+    },
+    {
+      "name": "cvs",
+      "employer": "CVS Health",
+      "ats": "workday",
+      "ok": true,
+      "count": 87,
+      "error": ""
+    },
+    {
+      "name": "centene",
+      "employer": "Centene",
+      "ats": "workday",
+      "ok": true,
+      "count": 424,
+      "error": ""
+    },
+    {
+      "name": "elevance",
+      "employer": "Elevance Health",
+      "ats": "workday",
+      "ok": true,
+      "count": 213,
+      "error": ""
+    },
+    {
+      "name": "davita",
+      "employer": "DaVita",
+      "ats": "workday",
+      "ok": true,
+      "count": 3235,
+      "error": ""
+    },
+    {
+      "name": "oscar",
+      "employer": "Oscar Health",
+      "ats": "greenhouse",
+      "ok": true,
+      "count": 178,
+      "error": ""
+    },
+    {
+      "name": "cloverhealth",
+      "employer": "Clover Health",
+      "ats": "greenhouse",
+      "ok": true,
+      "count": 52,
+      "error": ""
+    },
+    {
+      "name": "aledade",
+      "employer": "Aledade",
+      "ats": "lever",
+      "ok": true,
+      "count": 48,
+      "error": ""
+    },
+    {
+      "name": "abbvie",
+      "employer": "AbbVie",
+      "ats": "smartrecruiters",
+      "ok": true,
+      "count": 1988,
+      "error": ""
+    }
+  ]
+}
