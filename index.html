@@ -5,68 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job Watcher — Today</title>
   <meta name="description" content="Daily watcher of Financial Analyst / FP&A postings at Arkansas-area and healthcare employers.">
-  <meta name="theme-color" content="#0b6e4f">
+  <meta name="theme-color" content="#070a14">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="nav" id="nav"></header>
   <main>
     <div class="banner" id="banner"></div>
-    <div class="page-head">
-      <h1>Today</h1>
-      <div class="muted">Last run: <strong id="run-time">loading…</strong></div>
-    </div>
+
+    <section class="hero">
+      <div class="eyebrow">◉ Daily market pulse</div>
+      <h1>Today's <span class="grad-text">FP&amp;A job radar</span></h1>
+      <p>Last run <strong id="run-time">loading…</strong> — 16 Arkansas &amp; healthcare employers scanned automatically every morning.</p>
+      <div class="emoji">📡</div>
+    </section>
 
     <section class="stats">
-      <div class="stat"><div class="label">Days with a successful run</div><div class="value" id="s-days">–</div></div>
-      <div class="stat"><div class="label">Open postings</div><div class="value" id="s-open">–</div></div>
-      <div class="stat new"><div class="label">New today</div><div class="value" id="s-new">–</div></div>
-      <div class="stat removed"><div class="label">Removed today</div><div class="value" id="s-removed">–</div></div>
+      <div class="stat days"><div class="label"><span class="ico">📅</span>Days with a successful run</div><div class="value" id="s-days">–</div></div>
+      <div class="stat open"><div class="label"><span class="ico">💼</span>Open postings</div><div class="value" id="s-open">–</div></div>
+      <div class="stat new"><div class="label"><span class="ico">✨</span>New today</div><div class="value" id="s-new">–</div></div>
+      <div class="stat removed"><div class="label"><span class="ico">🗑️</span>Removed today</div><div class="value" id="s-removed">–</div></div>
     </section>
+
+    <div class="ticker" id="ticker" hidden><div class="ticker-track" id="ticker-track"></div></div>
 
     <section class="two-col">
       <div class="card">
-        <h2>New postings <span class="muted small" id="new-count"></span></h2>
-        <p class="muted small">First seen in the latest run (postings already open on a source's first run are not counted). <span class="badge role">FP&amp;A</span> = in my role.</p>
+        <h2><span class="ico">🚀</span>New postings <span class="muted small" id="new-count"></span></h2>
+        <p class="muted small">First seen in the latest run (postings already open on a source's first run are not counted). <span class="badge role">★ FP&amp;A</span> = in my role.</p>
         <ul class="postings" id="new-list"></ul>
         <button class="btn more" id="new-more" hidden>Show all</button>
       </div>
       <div class="card">
-        <h2>Removed postings <span class="muted small" id="removed-count"></span></h2>
+        <h2><span class="ico">👋</span>Removed postings <span class="muted small" id="removed-count"></span></h2>
         <p class="muted small">Listed before, no longer listed by their source in the latest run.</p>
-        <ul class="postings" id="removed-list"></ul>
+        <ul class="postings removed" id="removed-list"></ul>
         <button class="btn more" id="removed-more" hidden>Show all</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>Source status</h2>
+      <h2><span class="ico">🛰️</span>Source status <span class="muted small" id="src-summary"></span></h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Employer</th><th>Applicant tracking system</th><th>Status</th><th class="num">Postings</th><th>Note</th></tr></thead>
+          <thead><tr><th>Employer</th><th>Applicant tracking system</th><th>Status</th><th class="num">Postings</th><th>Share</th><th>Note</th></tr></thead>
           <tbody id="sources"></tbody>
         </table>
       </div>
     </section>
   </main>
-  <footer>Job Watcher · data refreshed daily by GitHub Actions</footer>
+  <footer>🔭 Job Watcher · data refreshed daily by GitHub Actions · <a href="https://github.com/JeffBrown003/job-watcher">source on GitHub</a></footer>
 
   <script src="assets/app.js"></script>
   <script>
   (async () => {
     const LIMIT = 50;
     const nf = new Intl.NumberFormat();
-    function list(el, btn, rows, dateField) {
+    function list(el, btn, rows) {
       rows.sort((a, b) => (b.in_role - a.in_role) || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
       const draw = all => {
         const shown = all ? rows : rows.slice(0, LIMIT);
         el.innerHTML = shown.length ? shown.map(r => `
           <li>
             <div class="t"><a href="${JW.esc(JW.safeUrl(r.url))}" target="_blank" rel="noopener">${JW.esc(r.title)}</a>
-              ${r.in_role ? '<span class="badge role">FP&amp;A</span>' : ""}</div>
+              ${r.in_role ? '<span class="badge role">★ FP&amp;A</span>' : ""}</div>
             <div class="meta">${JW.esc(r.employer)}${r.location ? " · " + JW.esc(r.location) : ""}
               · first seen ${JW.fmtDate(r.first_seen)}</div>
           </li>`).join("") : '<li class="empty">None in the latest run.</li>';
@@ -82,10 +90,10 @@
       const t = new Date(status.run_time);
       document.getElementById("run-time").textContent =
         `${t.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} (${status.run_time} UTC)`;
-      document.getElementById("s-days").textContent = nf.format(status.days_with_success);
-      document.getElementById("s-open").textContent = nf.format(status.open);
-      document.getElementById("s-new").textContent = nf.format(status.new_today);
-      document.getElementById("s-removed").textContent = nf.format(status.removed_today);
+      JW.countUp(document.getElementById("s-days"), status.days_with_success, 900);
+      JW.countUp(document.getElementById("s-open"), status.open);
+      JW.countUp(document.getElementById("s-new"), status.new_today);
+      JW.countUp(document.getElementById("s-removed"), status.removed_today);
 
       const added = history.filter(r => r.first_seen === runDate && !r.first_run);
       const removed = history.filter(r => r.removed_date === runDate);
@@ -94,13 +102,29 @@
       list(document.getElementById("new-list"), document.getElementById("new-more"), added);
       list(document.getElementById("removed-list"), document.getElementById("removed-more"), removed);
 
+      // Ticker: newest FP&A postings first (new today if any, otherwise all open in-role postings).
+      const tickerRows = (added.some(r => r.in_role) ? added : history.filter(r => r.status === "open"))
+        .filter(r => r.in_role).sort((a, b) => b.first_seen.localeCompare(a.first_seen)).slice(0, 40);
+      if (tickerRows.length) {
+        const item = r => `<a href="${JW.esc(JW.safeUrl(r.url))}" target="_blank" rel="noopener">⭐ <b>${JW.esc(r.employer)}</b> · ${JW.esc(r.title)}</a>`;
+        const html = tickerRows.map(item).join("");
+        const track = document.getElementById("ticker-track");
+        track.innerHTML = html + html; // doubled for a seamless loop
+        track.style.setProperty("--dur", Math.max(30, tickerRows.length * 6) + "s");
+        document.getElementById("ticker").hidden = false;
+      }
+
+      const okCount = status.sources.filter(s => s.ok).length;
+      document.getElementById("src-summary").textContent = `(${okCount}/${status.sources.length} online)`;
+      const maxCount = Math.max(...status.sources.map(s => s.count), 1);
       document.getElementById("sources").innerHTML = status.sources
-        .slice().sort((a, b) => a.employer.localeCompare(b.employer))
-        .map(s => `<tr>
-          <td>${JW.esc(s.employer)}</td>
-          <td>${JW.esc(s.ats)}</td>
-          <td><span class="badge ${s.ok ? "ok" : "fail"}">${s.ok ? "OK" : "Failed"}</span></td>
+        .slice().sort((a, b) => b.count - a.count || a.employer.localeCompare(b.employer))
+        .map((s, i) => `<tr>
+          <td><strong>${JW.esc(s.employer)}</strong></td>
+          <td><span class="ats">${JW.esc(s.ats)}</span></td>
+          <td><span class="badge ${s.ok ? "ok" : "fail"}">${s.ok ? "Online" : "Failed"}</span></td>
           <td class="num">${s.ok ? nf.format(s.count) : "–"}</td>
+          <td class="bar-cell"><div class="bar" style="width:${(100 * s.count / maxCount).toFixed(1)}%;animation-delay:${i * 60}ms"></div></td>
           <td class="muted small">${JW.esc(s.error || "")}</td></tr>`).join("");
     } catch (err) { JW.showError(err); }
   })();

@@ -4,52 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job Watcher — Market</title>
-  <meta name="theme-color" content="#0b6e4f">
+  <meta name="theme-color" content="#070a14">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="nav" id="nav"></header>
   <main>
     <div class="banner" id="banner"></div>
-    <div class="page-head">
-      <h1>Market report</h1>
-      <div class="muted" id="sub">Every number on this page is computed in your browser from <a href="data/history.csv">data/history.csv</a>.</div>
-    </div>
+    <section class="hero">
+      <div class="eyebrow">◉ Market intelligence</div>
+      <h1>The <span class="grad-text">FP&amp;A market</span>, decoded</h1>
+      <p id="sub">Every number on this page is computed live in your browser from <a href="data/history.csv">data/history.csv</a>.</p>
+      <div class="emoji">📈</div>
+    </section>
+
+    <section class="kpi-row" id="kpis"></section>
 
     <section class="card finding" id="sec-new">
+      <div class="num-badge">1</div>
       <h2 id="h-new">New postings per day</h2>
       <p id="p-new"></p>
       <div class="chart-box"><canvas id="c-new"></canvas></div>
     </section>
 
     <section class="card finding" id="sec-removed">
+      <div class="num-badge">2</div>
       <h2 id="h-removed">Removed postings per day</h2>
       <p id="p-removed"></p>
       <div class="chart-box"><canvas id="c-removed"></canvas></div>
     </section>
 
     <section class="card finding" id="sec-employer">
+      <div class="num-badge">3</div>
       <h2 id="h-employer">Open postings per employer</h2>
       <p id="p-employer"></p>
       <div class="chart-box tall"><canvas id="c-employer"></canvas></div>
     </section>
 
     <section class="card finding" id="sec-days">
+      <div class="num-badge">4</div>
       <h2 id="h-days">Days open</h2>
       <p id="p-days"></p>
       <div class="chart-box"><canvas id="c-days"></canvas></div>
     </section>
 
     <section class="card finding" id="sec-share">
+      <div class="num-badge">5</div>
       <h2 id="h-share">Share removed within seven days</h2>
       <p id="p-share"></p>
       <div class="chart-box"><canvas id="c-share"></canvas></div>
     </section>
 
     <section class="card finding" id="sec-loc">
+      <div class="num-badge">6</div>
       <h2 id="h-loc">Top locations among open postings</h2>
       <p id="p-loc"></p>
       <div class="chart-box tall"><canvas id="c-loc"></canvas></div>
@@ -65,12 +78,36 @@
     const nf = new Intl.NumberFormat();
     const pct = x => (100 * x).toFixed(1) + "%";
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-    const C = { accent: css("--accent"), accent2: css("--accent-2"), muted: css("--muted"), border: css("--border"), text: css("--text"), star: css("--star") };
+    // Neon gradient fills (scriptable so they follow the chart area).
+    const grad = (c1, c2, horizontal) => ctx => {
+      const { chart } = ctx, a = chart.chartArea;
+      if (!a) return c1;
+      const g = horizontal ? chart.ctx.createLinearGradient(a.left, 0, a.right, 0)
+                           : chart.ctx.createLinearGradient(0, a.bottom, 0, a.top);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      return g;
+    };
+    const C = {
+      accent: grad("#3b82f6", "#36f1cd"), accentH: grad("#3b82f6", "#36f1cd", true),
+      accent2: grad("#8b5cf6", "#ff6b9d"),
+      star: grad("#ff9f43", "#ffd166"), starH: grad("#ff9f43", "#ffd166", true),
+      violetH: grad("#8b5cf6", "#ff6b9d", true),
+      muted: css("--muted"), border: "rgba(160,175,255,.10)",
+    };
     if (window.Chart) {
       Chart.defaults.color = C.muted;
       Chart.defaults.borderColor = C.border;
       Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
       Chart.defaults.maintainAspectRatio = false;
+      Chart.defaults.elements.bar.borderRadius = 6;
+      Chart.defaults.elements.bar.borderSkipped = false;
+      Chart.defaults.plugins.legend.labels.usePointStyle = true;
+      Chart.defaults.plugins.tooltip.backgroundColor = "rgba(13,18,36,.95)";
+      Chart.defaults.plugins.tooltip.borderColor = "rgba(54,241,205,.5)";
+      Chart.defaults.plugins.tooltip.borderWidth = 1;
+      Chart.defaults.plugins.tooltip.padding = 10;
+      Chart.defaults.animation.duration = JW.reduced ? 0 : 1400;
+      Chart.defaults.animation.easing = "easeOutQuart";
     }
     const set = (id, h, p) => { $("h-" + id).textContent = h; $("p-" + id).textContent = p; };
     const chart = (id, cfg) => window.Chart ? new Chart($(id), cfg) : null;
@@ -133,8 +170,8 @@
       `Open postings at each employer as of the last run (${JW.fmtDate(lastRun)}). Some boards are read with a search term ` +
       `(Walmart, Mercy, CVS Health), so their counts cover only matching postings. The gold bar shows postings in my role.`);
     chart("c-employer", { type: "bar", data: { labels: byEmp.map(e => e[0]), datasets: [
-      { label: "All open", data: byEmp.map(e => e[1]), backgroundColor: C.accent },
-      { label: "My role (FP&A)", data: byEmp.map(e => roleByEmp.get(e[0]) || 0), backgroundColor: C.star },
+      { label: "All open", data: byEmp.map(e => e[1]), backgroundColor: C.accentH },
+      { label: "My role (FP&A)", data: byEmp.map(e => roleByEmp.get(e[0]) || 0), backgroundColor: C.starH },
     ] }, options: { indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
 
     // 4. Days open: removed, non-first-run postings: removed_date - first_seen; report median
@@ -164,8 +201,8 @@
       (share === null ? ". This needs at least eight days of history." : ` (${nf.format(quick)} postings).`));
     chart("c-share", { type: "doughnut", data: {
       labels: ["Removed within 7 days", "Still open or open longer"],
-      datasets: [{ data: [quick, eligible.length - quick], backgroundColor: [C.accent2, C.accent], borderColor: "transparent" }],
-    } });
+      datasets: [{ data: [quick, eligible.length - quick], backgroundColor: ["#ff6b9d", "#36f1cd"], borderColor: "transparent", hoverOffset: 14 }],
+    }, options: { cutout: "68%" } });
 
     // 6. Top locations among open postings
     const locs = [...count(open.filter(r => r.location), r => r.location)].sort((a, b) => b[1] - a[1]).slice(0, 10);
@@ -175,8 +212,18 @@
       `The ten most common location values among open postings. Workday boards report multi-site jobs as “N Locations”, ` +
       `and remote roles appear as “Remote” where the employer labels them that way.`);
     chart("c-loc", { type: "bar", data: { labels: locs.map(l => l[0]), datasets: [
-      { label: "Open postings", data: locs.map(l => l[1]), backgroundColor: C.accent },
+      { label: "Open postings", data: locs.map(l => l[1]), backgroundColor: C.violetH },
     ] }, options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+
+    // Headline chips (all computed above from history.csv)
+    const chips = [
+      ["Open postings", nf.format(open.length)],
+      ["Open in my role", nf.format(open.filter(r => r.in_role).length)],
+      ["Days of history", nf.format(days.length)],
+      ["Median days open", med === null ? "—" : med],
+      ["Removed ≤ 7 days", share === null ? "—" : pct(share)],
+    ];
+    $("kpis").innerHTML = chips.map(([k, v]) => `<div class="kpi-chip"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
   })();
   </script>
 </body>

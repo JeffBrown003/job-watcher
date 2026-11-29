@@ -4,22 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job Watcher — Browse</title>
-  <meta name="theme-color" content="#0b6e4f">
+  <meta name="theme-color" content="#070a14">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="nav" id="nav"></header>
   <main>
     <div class="banner" id="banner"></div>
-    <div class="page-head">
-      <h1>Browse open postings</h1>
-      <div class="muted"><span id="count">loading…</span></div>
-    </div>
+    <section class="hero">
+      <div class="eyebrow">◉ Job explorer</div>
+      <h1>Browse <span class="grad-text">open postings</span></h1>
+      <p><strong id="count">loading…</strong> — filter, search, and ★ star the ones you love to build your shortlist.</p>
+      <div class="emoji">🧭</div>
+    </section>
 
     <section class="card">
+      <h2><span class="ico">🎛️</span>Filters</h2>
       <div class="controls">
         <div>
           <label>Postings</label>
@@ -64,6 +70,7 @@
     </section>
 
     <section class="card">
+      <h2><span class="ico">💼</span>Postings</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th></th><th>Title</th><th>Employer</th><th>Location</th><th>First seen</th><th class="num">Days open</th><th></th></tr></thead>
@@ -146,9 +153,14 @@
       const b = e.target.closest(".star");
       if (!b) return;
       const id = b.dataset.id;
-      shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id);
+      const adding = !shortlist.has(id);
+      adding ? shortlist.add(id) : shortlist.delete(id);
       saveShortlist();
+      if (adding) JW.burst(b);
+      JW.toast(adding ? "⭐ Added to your shortlist" : "Removed from your shortlist");
       render();
+      const again = $("rows").querySelector(`.star[data-id="${CSS.escape(id)}"]`);
+      if (again && adding) again.classList.add("pop");
     });
     render();
   })();
