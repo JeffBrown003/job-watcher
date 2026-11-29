@@ -110,6 +110,7 @@ gives no department without extra calls).
 | `index.html` — Today | Last run time, status of every source, the four counts, new and removed postings in the latest run |
 | `browse.html` — Browse | Open postings; My role / All switch (role is default); employer, location and days-open filters; title search; sort by first seen; Apply link; ★ shortlist saved in the browser (`localStorage`) |
 | `market.html` — Market | Six findings computed in the browser from `history.csv`, each with a heading, explanation and chart |
+| `tracker.html` — My Tracker (extra) | Every ★ starred posting with application status (Saved → Preparing → Applied → Interviewing → Offer / Rejected / Not pursuing), apply-by date with countdown and overdue alerts, 1–5 interest rating, notes, and CSV export; stored in the browser (`localStorage`) |
 
 The site is an installable web app (`manifest.webmanifest` + `sw.js`). The service worker
 loads pages and data from the network when online and falls back to the last cached copy
@@ -138,9 +139,10 @@ when offline.
 | `data/runs/<date>.json` | Result of every source for each day's latest run |
 | `data/history.csv` | History of every posting (built from raw files) |
 | `data/status.json` | Summary of the latest run |
-| `index.html`, `browse.html`, `market.html` | The three site pages |
+| `index.html`, `browse.html`, `market.html` | The three required site pages |
+| `tracker.html` | Extra page: personal application tracker for starred postings |
 | `assets/style.css` | Shared fonts, colors, navigation and layout |
-| `assets/app.js` | Shared navigation, data loading, CSV parser, date helpers, service-worker registration |
+| `assets/app.js` | Shared navigation, animated background, data loading, CSV parser, date helpers, shortlist/tracker storage, service-worker registration |
 | `manifest.webmanifest` | Web app manifest (installable) |
 | `sw.js` | Service worker (offline support) |
 | `icons/` | App icons |

@@ -80,17 +80,17 @@
       <button class="btn more" id="more" hidden>Show more</button>
     </section>
   </main>
-  <footer>Days open = days from first seen to the last run. ★ saves a posting to your shortlist on this device.</footer>
+  <footer>Days open = days from first seen to the last run. ★ saves a posting to your shortlist on this device — track status, apply-by date and interest on <a href="tracker.html">My Tracker</a>.</footer>
 
   <script src="assets/app.js"></script>
   <script>
   (async () => {
-    const KEY = "jobwatcher.shortlist";
     const PAGE = 200;
     const $ = id => document.getElementById(id);
-    let shortlist;
-    try { shortlist = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { shortlist = new Set(); }
-    const saveShortlist = () => { try { localStorage.setItem(KEY, JSON.stringify([...shortlist])); } catch {} };
+    // Shortlist (★) and tracker live in localStorage via JW helpers; they persist across reloads.
+    let shortlist = JW.shortlist(), tracked = JW.tracker();
+    const STATUS = { saved: "🔖 Saved", applying: "✍️ Preparing", applied: "📨 Applied", interview: "🎤 Interviewing",
+                     offer: "🎉 Offer", rejected: "🚫 Rejected", withdrawn: "🙅 Not pursuing" };
 
     let state = { role: "in", limit: PAGE };
     let open = [];
@@ -133,7 +133,8 @@
           <td><button class="star${on ? " on" : ""}" data-id="${JW.esc(r.posting_id)}" aria-pressed="${on}"
                title="${on ? "Remove from" : "Add to"} shortlist">${on ? "★" : "☆"}</button></td>
           <td class="title"><a href="${JW.esc(JW.safeUrl(r.url))}" target="_blank" rel="noopener">${JW.esc(r.title)}</a>
-            ${r.in_role ? ' <span class="badge role">FP&amp;A</span>' : ""}</td>
+            ${r.in_role ? ' <span class="badge role">★ FP&amp;A</span>' : ""}
+            ${on && tracked[r.posting_id] ? ` <a class="badge status s-${JW.esc(tracked[r.posting_id].status || "saved")}" href="tracker.html">${STATUS[tracked[r.posting_id].status] || STATUS.saved}</a>` : ""}</td>
           <td>${JW.esc(r.employer)}</td>
           <td>${JW.esc(r.location)}</td>
           <td>${JW.fmtDate(r.first_seen)}${r.first_run ? ' <span class="muted small" title="Already open when watching started">(or earlier)</span>' : ""}</td>
@@ -154,10 +155,10 @@
       if (!b) return;
       const id = b.dataset.id;
       const adding = !shortlist.has(id);
-      adding ? shortlist.add(id) : shortlist.delete(id);
-      saveShortlist();
+      adding ? JW.track(id, open.find(r => r.posting_id === id)) : JW.untrack(id);
+      shortlist = JW.shortlist(); tracked = JW.tracker();
       if (adding) JW.burst(b);
-      JW.toast(adding ? "⭐ Added to your shortlist" : "Removed from your shortlist");
+      JW.toast(adding ? "⭐ Saved — track it on My Tracker" : "Removed from your shortlist");
       render();
       const again = $("rows").querySelector(`.star[data-id="${CSS.escape(id)}"]`);
       if (again && adding) again.classList.add("pop");
