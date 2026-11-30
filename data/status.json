@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-11-29T16:33:02Z",
+  "run_time": "2026-11-30T02:58:00Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 1,
-  "open": 8556,
-  "new_today": 0,
-  "removed_today": 0,
+  "days_with_success": 2,
+  "open": 8553,
+  "new_today": 8,
+  "removed_today": 11,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
       "ok": true,
-      "count": 527,
+      "count": 525,
       "error": ""
     },
     {
@@ -83,7 +83,7 @@
       "employer": "Centene",
       "ats": "workday",
       "ok": true,
-      "count": 424,
+      "count": 423,
       "error": ""
     },
     {
@@ -99,7 +99,7 @@
       "employer": "DaVita",
       "ats": "workday",
       "ok": true,
-      "count": 3235,
+      "count": 3231,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 1988,
+      "count": 1992,
       "error": ""
     }
   ]
