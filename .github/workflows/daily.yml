@@ -2,8 +2,8 @@ name: Daily run
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # every day at 13:17 UTC (7:17 am Central)
-    - cron: "43 21 * * *"   # backup run at 21:43 UTC; a same-day rerun replaces that day's data
+    - cron: "17 */4 * * *"  # every 4 hours (GitHub sometimes delays or skips scheduled runs);
+                            # a same-day rerun replaces that day's raw files, so each UTC day counts once
   workflow_dispatch:
 
 permissions:
