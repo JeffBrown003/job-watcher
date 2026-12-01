@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-11-30T02:58:00Z",
+  "run_time": "2026-12-01T01:06:50Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 2,
-  "open": 8553,
-  "new_today": 8,
-  "removed_today": 11,
+  "days_with_success": 3,
+  "open": 8406,
+  "new_today": 438,
+  "removed_today": 585,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
       "ok": true,
-      "count": 525,
+      "count": 515,
       "error": ""
     },
     {
@@ -19,7 +19,7 @@
       "employer": "Tyson Foods",
       "ats": "workday",
       "ok": true,
-      "count": 694,
+      "count": 633,
       "error": ""
     },
     {
@@ -27,7 +27,7 @@
       "employer": "J.B. Hunt",
       "ats": "workday",
       "ok": true,
-      "count": 405,
+      "count": 407,
       "error": ""
     },
     {
@@ -35,7 +35,7 @@
       "employer": "Simmons Bank",
       "ats": "workday",
       "ok": true,
-      "count": 145,
+      "count": 142,
       "error": ""
     },
     {
@@ -43,7 +43,7 @@
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
       "ok": true,
-      "count": 18,
+      "count": 21,
       "error": ""
     },
     {
@@ -51,7 +51,7 @@
       "employer": "Arkansas Children's",
       "ats": "workday",
       "ok": true,
-      "count": 222,
+      "count": 227,
       "error": ""
     },
     {
@@ -59,7 +59,7 @@
       "employer": "UAMS",
       "ats": "workday",
       "ok": true,
-      "count": 296,
+      "count": 274,
       "error": ""
     },
     {
@@ -67,7 +67,7 @@
       "employer": "Mercy",
       "ats": "workday",
       "ok": true,
-      "count": 24,
+      "count": 22,
       "error": ""
     },
     {
@@ -75,7 +75,7 @@
       "employer": "CVS Health",
       "ats": "workday",
       "ok": true,
-      "count": 87,
+      "count": 74,
       "error": ""
     },
     {
@@ -83,7 +83,7 @@
       "employer": "Centene",
       "ats": "workday",
       "ok": true,
-      "count": 423,
+      "count": 429,
       "error": ""
     },
     {
@@ -91,7 +91,7 @@
       "employer": "Elevance Health",
       "ats": "workday",
       "ok": true,
-      "count": 213,
+      "count": 223,
       "error": ""
     },
     {
@@ -99,7 +99,7 @@
       "employer": "DaVita",
       "ats": "workday",
       "ok": true,
-      "count": 3231,
+      "count": 3160,
       "error": ""
     },
     {
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 178,
+      "count": 181,
       "error": ""
     },
     {
@@ -115,7 +115,7 @@
       "employer": "Clover Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 52,
+      "count": 51,
       "error": ""
     },
     {
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 48,
+      "count": 52,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 1992,
+      "count": 1995,
       "error": ""
     }
   ]
