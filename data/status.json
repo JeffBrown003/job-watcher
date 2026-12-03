@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-03T00:22:39Z",
+  "run_time": "2026-12-03T19:37:43Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 5,
-  "open": 8595,
-  "new_today": 31,
-  "removed_today": 28,
+  "open": 8601,
+  "new_today": 107,
+  "removed_today": 98,
   "sources": [
     {
       "name": "walmart",
@@ -27,7 +27,7 @@
       "employer": "J.B. Hunt",
       "ats": "workday",
       "ok": true,
-      "count": 402,
+      "count": 408,
       "error": ""
     },
     {
@@ -43,7 +43,7 @@
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
       "ok": true,
-      "count": 21,
+      "count": 22,
       "error": ""
     },
     {
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 183,
+      "count": 178,
       "error": ""
     },
     {
@@ -115,7 +115,7 @@
       "employer": "Clover Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 53,
+      "count": 54,
       "error": ""
     },
     {
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 53,
+      "count": 52,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2012,
+      "count": 2016,
       "error": ""
     }
   ]
