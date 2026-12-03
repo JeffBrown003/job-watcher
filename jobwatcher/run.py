@@ -56,8 +56,15 @@ def main() -> int:
     day_dir = RAW / date
     if day_dir.exists():
         shutil.rmtree(day_dir)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(lambda s: fetch_one(s, day_dir), S.SOURCES))
+    # Workday boards share one rate limit, so they are fetched one at a time in a single
+    # worker; the other ATSs run alongside it.
+    workday = [s for s in S.SOURCES if s["ats"] == "workday"]
+    others = [s for s in S.SOURCES if s["ats"] != "workday"]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        wd_future = pool.submit(lambda: [fetch_one(s, day_dir) for s in workday])
+        other_results = list(pool.map(lambda s: fetch_one(s, day_dir), others))
+        by_name = {r["name"]: r for r in wd_future.result() + other_results}
+    results = [by_name[s["name"]] for s in S.SOURCES]
     run = {"run_time": run_time, "date": date, "sources": results}
     RUNS.mkdir(parents=True, exist_ok=True)
     (RUNS / f"{date}.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")

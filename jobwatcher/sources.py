@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import json
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
 USER_AGENT = "job-watcher/1.0 (student project; daily job-board snapshot)"
 TIMEOUT = 45
+WORKDAY_DELAY = 0.8  # seconds between Workday page requests
 
 # Each source: slug (used in file names and posting_id), employer name, ATS, and ATS settings.
 # "search" is only used for boards that return too many postings (see README).
@@ -64,14 +66,24 @@ def _request(url: str, body: dict | None = None) -> object:
     if data is not None:
         headers["Content-Type"] = "application/json"
     last_err: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 return json.load(resp)
-        except Exception as err:  # retry transient failures
+        except urllib.error.HTTPError as err:
             last_err = err
-            time.sleep(2 * (attempt + 1))
+            if err.code in (429, 502, 503, 504):  # rate limited / busy: back off and retry
+                retry_after = err.headers.get("Retry-After", "") if err.headers else ""
+                wait = int(retry_after) if retry_after.isdigit() else 15 * (attempt + 1)
+                time.sleep(min(wait, 90))
+            elif err.code >= 500:
+                time.sleep(3 * (attempt + 1))
+            else:
+                break  # 4xx other than 429 will not fix itself
+        except Exception as err:  # network hiccup: retry
+            last_err = err
+            time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"{url}: {last_err}")
 
 
@@ -92,7 +104,7 @@ def fetch_workday(src: dict) -> dict:
         offset += 20
         if not page["jobPostings"] or offset >= total or offset >= 10000:
             break
-        time.sleep(0.2)
+        time.sleep(WORKDAY_DELAY)  # Workday rate-limits bursts (HTTP 429)
     return {"request": {"url": url, "searchText": search}, "pages": pages}
 
 
