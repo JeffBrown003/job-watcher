@@ -43,7 +43,7 @@ SOURCES = [
     {"name": "elevance", "employer": "Elevance Health", "ats": "workday",
      "host": "elevancehealth.wd1.myworkdayjobs.com", "site": "ANT"},
     {"name": "davita", "employer": "DaVita", "ats": "workday",
-     "host": "davita.wd1.myworkdayjobs.com", "site": "DKC_External"},
+     "host": "davita.wd1.myworkdayjobs.com", "site": "DKC_External", "search": "finance"},
     # --- Greenhouse ---
     {"name": "oscar", "employer": "Oscar Health", "ats": "greenhouse", "board": "oscar"},
     {"name": "cloverhealth", "employer": "Clover Health", "ats": "greenhouse", "board": "cloverhealth"},
@@ -66,7 +66,7 @@ def _request(url: str, body: dict | None = None) -> object:
     if data is not None:
         headers["Content-Type"] = "application/json"
     last_err: Exception | None = None
-    for attempt in range(5):
+    for attempt in range(3):
         try:
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
@@ -75,8 +75,8 @@ def _request(url: str, body: dict | None = None) -> object:
             last_err = err
             if err.code in (429, 502, 503, 504):  # rate limited / busy: back off and retry
                 retry_after = err.headers.get("Retry-After", "") if err.headers else ""
-                wait = int(retry_after) if retry_after.isdigit() else 15 * (attempt + 1)
-                time.sleep(min(wait, 90))
+                wait = int(retry_after) if retry_after.isdigit() else 8 * (attempt + 1)
+                time.sleep(min(wait, 20))  # keep it short: a blocked board must fail fast so the run finishes
             elif err.code >= 500:
                 time.sleep(3 * (attempt + 1))
             else:

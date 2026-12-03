@@ -28,7 +28,7 @@ login and without reading any web page HTML.
 | `cvs` | CVS Health | Workday | `finance` |
 | `centene` | Centene | Workday | — |
 | `elevance` | Elevance Health | Workday | — |
-| `davita` | DaVita | Workday | — |
+| `davita` | DaVita | Workday | `finance` |
 | `oscar` | Oscar Health | Greenhouse | — |
 | `cloverhealth` | Clover Health | Greenhouse | — |
 | `aledade` | Aledade | Lever | — |
@@ -37,7 +37,13 @@ login and without reading any web page HTML.
 **Search terms.** Boards that return more than 5,000 postings are requested with a search
 term: **Walmart** (`financial analyst`), **CVS Health** (`finance`, ~17,700 postings
 unfiltered) and **Mercy** (`finance`; Workday caps the reported total at 2,000 for this
-board, so the true size can't be confirmed under 5,000). All other boards are read in full.
+board, so the true size can't be confirmed under 5,000). **DaVita** (~3,200 postings) is also
+read with `finance` starting 2026-12-03 to cut the number of Workday requests after Workday
+began rate-limiting the pipeline (HTTP 429). All other boards are read in full.
+
+**Rate limits.** Workday boards are fetched one at a time with a pause between pages. A board
+that answers HTTP 429 is retried briefly and then recorded as failed for that day, so the run
+always finishes; a failed source writes no raw file and removes nothing from the history.
 
 ## Title rule
 
@@ -133,7 +139,7 @@ when offline.
 | `tests/__init__.py` | Package marker for tests |
 | `pytest.ini` | Pytest configuration |
 | `requirements.txt` | Test dependency (pytest) |
-| `.github/workflows/daily.yml` | Scheduled run every 4 hours (later runs the same UTC day replace that day's data) + manual trigger; commits `data/` |
+| `.github/workflows/daily.yml` | Scheduled daily run (13:17 UTC, backup 21:43 UTC) + manual trigger; commits `data/` |
 | `.github/workflows/tests.yml` | Runs pytest on every push |
 | `data/raw/<date>/<source>.json.gz` | Raw board responses, one file per successful source per day |
 | `data/runs/<date>.json` | Result of every source for each day's latest run |
