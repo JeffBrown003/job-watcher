@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-02T21:34:22Z",
+  "run_time": "2026-12-03T00:22:39Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 4,
-  "open": 8592,
-  "new_today": 97,
-  "removed_today": 80,
+  "days_with_success": 5,
+  "open": 8595,
+  "new_today": 31,
+  "removed_today": 28,
   "sources": [
     {
       "name": "walmart",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 402,
+      "error": ""
     },
     {
       "name": "simmons",
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 21,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -66,9 +66,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": true,
-      "count": 18,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "cvs",
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 52,
+      "count": 53,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2010,
+      "count": 2012,
       "error": ""
     }
   ]
