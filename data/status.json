@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-03T19:37:43Z",
+  "run_time": "2026-12-04T00:05:56Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 5,
-  "open": 8601,
-  "new_today": 107,
-  "removed_today": 98,
+  "days_with_success": 6,
+  "open": 8617,
+  "new_today": 40,
+  "removed_today": 25,
   "sources": [
     {
       "name": "walmart",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": true,
-      "count": 408,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "simmons",
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": true,
-      "count": 22,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "archildrens",
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 178,
+      "count": 176,
       "error": ""
     },
     {
@@ -115,7 +115,7 @@
       "employer": "Clover Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 54,
+      "count": 55,
       "error": ""
     },
     {
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 52,
+      "count": 51,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2016,
+      "count": 2034,
       "error": ""
     }
   ]
