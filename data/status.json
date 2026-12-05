@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-04T21:29:37Z",
+  "run_time": "2026-12-05T03:03:45Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 6,
-  "open": 8630,
-  "new_today": 166,
-  "removed_today": 141,
+  "days_with_success": 7,
+  "open": 5486,
+  "new_today": 155,
+  "removed_today": 3307,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
       "ok": true,
-      "count": 512,
+      "count": 518,
       "error": ""
     },
     {
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 26,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -66,9 +66,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 24,
+      "error": ""
     },
     {
       "name": "cvs",
@@ -90,24 +90,24 @@
       "name": "elevance",
       "employer": "Elevance Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://elevancehealth.wd1.myworkdayjobs.com/wday/cxs/elevancehealth/ANT/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 282,
+      "error": ""
     },
     {
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 45,
+      "error": ""
     },
     {
       "name": "oscar",
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 177,
+      "count": 181,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2055,
+      "count": 2062,
       "error": ""
     }
   ]
