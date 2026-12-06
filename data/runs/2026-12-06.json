@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-06T02:44:09Z",
+  "run_time": "2026-12-06T21:18:38Z",
   "date": "2026-12-06",
   "sources": [
     {
@@ -70,9 +70,8 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 91
     },
     {
       "name": "centene",
@@ -94,8 +93,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": true,
-      "count": 45
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "oscar",
@@ -123,7 +123,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2045
+      "count": 2046
     }
   ]
 }
