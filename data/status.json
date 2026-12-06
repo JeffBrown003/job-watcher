@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-05T21:17:34Z",
+  "run_time": "2026-12-06T02:44:09Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 7,
-  "open": 8626,
-  "new_today": 21,
-  "removed_today": 25,
+  "days_with_success": 8,
+  "open": 5400,
+  "new_today": 3,
+  "removed_today": 3229,
   "sources": [
     {
       "name": "walmart",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 45,
+      "error": ""
     },
     {
       "name": "oscar",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2047,
+      "count": 2045,
       "error": ""
     }
   ]
