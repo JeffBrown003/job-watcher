@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-08T02:59:32Z",
+  "run_time": "2026-12-08T07:16:53Z",
   "date": "2026-12-08",
   "sources": [
     {
@@ -22,9 +22,8 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 404
     },
     {
       "name": "simmons",
@@ -46,9 +45,8 @@
       "name": "archildrens",
       "employer": "Arkansas Children's",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://archildrens.wd1.myworkdayjobs.com/wday/cxs/archildrens/External_Career_Site/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 223
     },
     {
       "name": "uams",
@@ -62,17 +60,15 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 21
     },
     {
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 87
     },
     {
       "name": "centene",
@@ -86,9 +82,8 @@
       "name": "elevance",
       "employer": "Elevance Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://elevancehealth.wd1.myworkdayjobs.com/wday/cxs/elevancehealth/ANT/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 255
     },
     {
       "name": "davita",
@@ -124,7 +119,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2073
+      "count": 2074
     }
   ]
 }
