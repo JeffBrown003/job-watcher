@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-08T07:16:53Z",
+  "run_time": "2026-12-09T00:07:06Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 10,
-  "open": 8667,
-  "new_today": 285,
-  "removed_today": 267,
+  "days_with_success": 11,
+  "open": 8688,
+  "new_today": 106,
+  "removed_today": 86,
   "sources": [
     {
       "name": "walmart",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": true,
-      "count": 404,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "simmons",
@@ -50,9 +50,9 @@
       "name": "archildrens",
       "employer": "Arkansas Children's",
       "ats": "workday",
-      "ok": true,
-      "count": 223,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://archildrens.wd1.myworkdayjobs.com/wday/cxs/archildrens/External_Career_Site/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "uams",
@@ -66,17 +66,17 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": true,
-      "count": 21,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": true,
-      "count": 87,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "centene",
@@ -90,9 +90,9 @@
       "name": "elevance",
       "employer": "Elevance Health",
       "ats": "workday",
-      "ok": true,
-      "count": 255,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://elevancehealth.wd1.myworkdayjobs.com/wday/cxs/elevancehealth/ANT/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "davita",
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 170,
+      "count": 167,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2074,
+      "count": 2098,
       "error": ""
     }
   ]
