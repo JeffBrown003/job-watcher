@@ -1,18 +1,18 @@
 {
-  "run_time": "2026-12-09T00:07:06Z",
+  "run_time": "2026-12-09T06:07:14Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 11,
-  "open": 8688,
-  "new_today": 106,
-  "removed_today": 86,
+  "open": 8702,
+  "new_today": 180,
+  "removed_today": 150,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 528,
+      "error": ""
     },
     {
       "name": "tyson",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2098,
+      "count": 2096,
       "error": ""
     }
   ]
