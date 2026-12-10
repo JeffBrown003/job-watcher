@@ -1,18 +1,18 @@
 {
-  "run_time": "2026-12-09T06:07:14Z",
+  "run_time": "2026-12-10T04:11:16Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 11,
-  "open": 8702,
-  "new_today": 180,
-  "removed_today": 150,
+  "days_with_success": 12,
+  "open": 8742,
+  "new_today": 97,
+  "removed_today": 58,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": true,
-      "count": 528,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "tyson",
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 167,
+      "count": 164,
       "error": ""
     },
     {
@@ -115,7 +115,7 @@
       "employer": "Clover Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 53,
+      "count": 54,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2096,
+      "count": 2138,
       "error": ""
     }
   ]
