@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-10T04:11:16Z",
+  "run_time": "2026-12-10T09:57:11Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 12,
-  "open": 8742,
-  "new_today": 97,
-  "removed_today": 58,
+  "open": 8747,
+  "new_today": 121,
+  "removed_today": 78,
   "sources": [
     {
       "name": "walmart",
@@ -66,9 +66,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 20,
+      "error": ""
     },
     {
       "name": "cvs",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2138,
+      "count": 2144,
       "error": ""
     }
   ]
