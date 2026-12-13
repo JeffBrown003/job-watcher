@@ -1,13 +1,14 @@
 {
-  "run_time": "2026-12-13T05:14:42Z",
+  "run_time": "2026-12-13T09:17:29Z",
   "date": "2026-12-13",
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": true,
-      "count": 507
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "tyson",
@@ -61,8 +62,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": true,
-      "count": 18
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "cvs",
@@ -122,7 +124,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2116
+      "count": 2118
     }
   ]
 }
