@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-12T11:29:49Z",
+  "run_time": "2026-12-13T05:14:42Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 14,
-  "open": 5481,
-  "new_today": 136,
-  "removed_today": 3403,
+  "days_with_success": 15,
+  "open": 5477,
+  "new_today": 3,
+  "removed_today": 7,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
       "ok": true,
-      "count": 508,
+      "count": 507,
       "error": ""
     },
     {
@@ -66,9 +66,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 18,
+      "error": ""
     },
     {
       "name": "cvs",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": true,
-      "count": 42,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "oscar",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2117,
+      "count": 2116,
       "error": ""
     }
   ]
