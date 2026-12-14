@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-13T09:17:29Z",
+  "run_time": "2026-12-14T04:25:40Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 15,
-  "open": 5482,
-  "new_today": 4,
-  "removed_today": 3,
+  "days_with_success": 16,
+  "open": 5477,
+  "new_today": 7,
+  "removed_today": 12,
   "sources": [
     {
       "name": "walmart",
@@ -107,7 +107,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 164,
+      "count": 168,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2118,
+      "count": 2109,
       "error": ""
     }
   ]
