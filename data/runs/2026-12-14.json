@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-14T04:25:40Z",
+  "run_time": "2026-12-14T09:41:29Z",
   "date": "2026-12-14",
   "sources": [
     {
@@ -94,9 +94,8 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 41
     },
     {
       "name": "oscar",
@@ -124,7 +123,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2109
+      "count": 2102
     }
   ]
 }
