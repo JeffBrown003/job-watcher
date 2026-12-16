@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-16T09:37:49Z",
+  "run_time": "2026-12-16T21:46:02Z",
   "date": "2026-12-16",
   "sources": [
     {
@@ -38,8 +38,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": true,
-      "count": 24
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "archildrens",
@@ -93,8 +94,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": true,
-      "count": 39
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "oscar",
@@ -108,21 +110,21 @@
       "employer": "Clover Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 51
+      "count": 52
     },
     {
       "name": "aledade",
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 63
+      "count": 64
     },
     {
       "name": "abbvie",
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2118
+      "count": 2105
     }
   ]
 }
