@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-18T01:00:00Z",
+  "run_time": "2026-12-18T18:08:39Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 20,
-  "open": 5479,
-  "new_today": 43,
-  "removed_today": 55,
+  "open": 5471,
+  "new_today": 158,
+  "removed_today": 179,
   "sources": [
     {
       "name": "walmart",
@@ -34,9 +34,9 @@
       "name": "simmons",
       "employer": "Simmons Bank",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://simmonsbank.wd5.myworkdayjobs.com/wday/cxs/simmonsbank/SimmonsCareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 150,
+      "error": ""
     },
     {
       "name": "arkbluecross",
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 66,
+      "count": 67,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2108,
+      "count": 2091,
       "error": ""
     }
   ]
