@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-19T00:53:01Z",
+  "run_time": "2026-12-19T17:39:08Z",
   "date": "2026-12-19",
   "sources": [
     {
@@ -124,7 +124,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2105
+      "count": 2102
     }
   ]
 }
