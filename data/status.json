@@ -1,18 +1,18 @@
 {
-  "run_time": "2026-12-20T17:47:45Z",
+  "run_time": "2026-12-21T00:43:14Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 22,
-  "open": 5494,
-  "new_today": 2,
-  "removed_today": 4,
+  "days_with_success": 23,
+  "open": 5434,
+  "new_today": 219,
+  "removed_today": 291,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 518,
+      "error": ""
     },
     {
       "name": "tyson",
@@ -26,25 +26,25 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 380,
+      "error": ""
     },
     {
       "name": "simmons",
       "employer": "Simmons Bank",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://simmonsbank.wd5.myworkdayjobs.com/wday/cxs/simmonsbank/SimmonsCareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 147,
+      "error": ""
     },
     {
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 24,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -58,17 +58,17 @@
       "name": "uams",
       "employer": "UAMS",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://uasys.wd5.myworkdayjobs.com/wday/cxs/uasys/UAMS_All_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 258,
+      "error": ""
     },
     {
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 15,
+      "error": ""
     },
     {
       "name": "cvs",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 43,
+      "error": ""
     },
     {
       "name": "oscar",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2102,
+      "count": 2103,
       "error": ""
     }
   ]
