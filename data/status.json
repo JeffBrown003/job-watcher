@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-23T01:44:03Z",
+  "run_time": "2026-12-23T19:36:54Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 25,
-  "open": 5510,
-  "new_today": 82,
-  "removed_today": 69,
+  "open": 5511,
+  "new_today": 80,
+  "removed_today": 62,
   "sources": [
     {
       "name": "walmart",
@@ -26,25 +26,25 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 371,
+      "error": ""
     },
     {
       "name": "simmons",
       "employer": "Simmons Bank",
       "ats": "workday",
-      "ok": true,
-      "count": 158,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://simmonsbank.wd5.myworkdayjobs.com/wday/cxs/simmonsbank/SimmonsCareers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": true,
-      "count": 24,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "archildrens",
@@ -74,9 +74,9 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": true,
-      "count": 89,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "centene",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 45,
+      "error": ""
     },
     {
       "name": "oscar",
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 71,
+      "count": 76,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2149,
+      "count": 2159,
       "error": ""
     }
   ]
