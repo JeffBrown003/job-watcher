@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-23T19:36:54Z",
+  "run_time": "2026-12-24T01:53:18Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 25,
-  "open": 5511,
-  "new_today": 80,
-  "removed_today": 62,
+  "days_with_success": 26,
+  "open": 5521,
+  "new_today": 62,
+  "removed_today": 57,
   "sources": [
     {
       "name": "walmart",
@@ -27,7 +27,7 @@
       "employer": "J.B. Hunt",
       "ats": "workday",
       "ok": true,
-      "count": 371,
+      "count": 372,
       "error": ""
     },
     {
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 23,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -66,17 +66,17 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 18,
+      "error": ""
     },
     {
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 91,
+      "error": ""
     },
     {
       "name": "centene",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": true,
-      "count": 45,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "oscar",
@@ -123,7 +123,7 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 76,
+      "count": 80,
       "error": ""
     },
     {
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2159,
+      "count": 2162,
       "error": ""
     }
   ]
