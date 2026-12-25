@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-25T01:46:12Z",
+  "run_time": "2026-12-25T19:20:16Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 27,
-  "open": 5519,
-  "new_today": 54,
-  "removed_today": 45,
+  "open": 5488,
+  "new_today": 51,
+  "removed_today": 71,
   "sources": [
     {
       "name": "walmart",
@@ -50,9 +50,9 @@
       "name": "archildrens",
       "employer": "Arkansas Children's",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://archildrens.wd1.myworkdayjobs.com/wday/cxs/archildrens/External_Career_Site/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 212,
+      "error": ""
     },
     {
       "name": "uams",
@@ -66,17 +66,17 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 18,
+      "error": ""
     },
     {
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": true,
-      "count": 97,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "centene",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "oscar",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2149,
+      "count": 2140,
       "error": ""
     }
   ]
