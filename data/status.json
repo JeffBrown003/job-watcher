@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-26T01:44:39Z",
+  "run_time": "2026-12-26T18:06:25Z",
   "first_run_date": "2026-11-29",
   "days_with_success": 28,
-  "open": 5487,
-  "new_today": 0,
-  "removed_today": 1,
+  "open": 5484,
+  "new_today": 7,
+  "removed_today": 13,
   "sources": [
     {
       "name": "walmart",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 370,
+      "error": ""
     },
     {
       "name": "simmons",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2139,
+      "count": 2137,
       "error": ""
     }
   ]

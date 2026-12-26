@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-26T01:44:39Z",
+  "run_time": "2026-12-26T18:06:25Z",
   "date": "2026-12-26",
   "sources": [
     {
@@ -22,9 +22,8 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 370
     },
     {
       "name": "simmons",
@@ -123,7 +122,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2139
+      "count": 2137
     }
   ]
 }
