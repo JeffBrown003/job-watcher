@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-26T18:06:25Z",
+  "run_time": "2026-12-27T01:01:27Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 28,
-  "open": 5484,
-  "new_today": 7,
-  "removed_today": 13,
+  "days_with_success": 29,
+  "open": 5490,
+  "new_today": 49,
+  "removed_today": 45,
   "sources": [
     {
       "name": "walmart",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": true,
-      "count": 370,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "simmons",
@@ -74,9 +74,9 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 93,
+      "error": ""
     },
     {
       "name": "centene",
