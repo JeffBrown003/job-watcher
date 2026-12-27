@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-27T01:01:27Z",
+  "run_time": "2026-12-27T18:29:35Z",
   "date": "2026-12-27",
   "sources": [
     {
@@ -62,15 +62,17 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": true,
-      "count": 18
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": true,
-      "count": 93
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "centene",
