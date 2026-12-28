@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-27T18:29:35Z",
+  "run_time": "2026-12-28T01:41:03Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 29,
-  "open": 5484,
-  "new_today": 1,
-  "removed_today": 1,
+  "days_with_success": 30,
+  "open": 5483,
+  "new_today": 2,
+  "removed_today": 3,
   "sources": [
     {
       "name": "walmart",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2137,
+      "count": 2136,
       "error": ""
     }
   ]
