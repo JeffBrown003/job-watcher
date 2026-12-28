@@ -1,14 +1,13 @@
 {
-  "run_time": "2026-12-28T01:41:03Z",
+  "run_time": "2026-12-28T23:23:25Z",
   "date": "2026-12-28",
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 500
     },
     {
       "name": "tyson",
@@ -62,9 +61,8 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 17
     },
     {
       "name": "cvs",
@@ -103,7 +101,7 @@
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 160
+      "count": 162
     },
     {
       "name": "cloverhealth",
@@ -117,14 +115,14 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 87
+      "count": 85
     },
     {
       "name": "abbvie",
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2136
+      "count": 2119
     }
   ]
 }
