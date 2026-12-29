@@ -1,13 +1,14 @@
 {
-  "run_time": "2026-12-29T03:59:00Z",
+  "run_time": "2026-12-29T20:48:11Z",
   "date": "2026-12-29",
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": true,
-      "count": 501
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "tyson",
@@ -21,8 +22,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": true,
-      "count": 367
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "simmons",
@@ -36,8 +38,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": true,
-      "count": 23
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "archildrens",
@@ -66,8 +69,9 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": true,
-      "count": 91
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "centene",
@@ -89,15 +93,16 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": true,
-      "count": 42
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "oscar",
       "employer": "Oscar Health",
       "ats": "greenhouse",
       "ok": true,
-      "count": 162
+      "count": 164
     },
     {
       "name": "cloverhealth",
@@ -111,14 +116,14 @@
       "employer": "Aledade",
       "ats": "lever",
       "ok": true,
-      "count": 85
+      "count": 86
     },
     {
       "name": "abbvie",
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2119
+      "count": 2091
     }
   ]
 }
