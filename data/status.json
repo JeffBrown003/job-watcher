@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-28T23:23:25Z",
+  "run_time": "2026-12-29T03:59:00Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 30,
+  "days_with_success": 31,
   "open": 5457,
-  "new_today": 84,
-  "removed_today": 111,
+  "new_today": 60,
+  "removed_today": 64,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
       "ok": true,
-      "count": 500,
+      "count": 501,
       "error": ""
     },
     {
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 367,
+      "error": ""
     },
     {
       "name": "simmons",
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 23,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -74,9 +74,9 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 91,
+      "error": ""
     },
     {
       "name": "centene",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 42,
+      "error": ""
     },
     {
       "name": "oscar",
