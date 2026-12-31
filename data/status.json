@@ -1,18 +1,18 @@
 {
-  "run_time": "2026-12-30T23:43:30Z",
+  "run_time": "2026-12-31T01:55:25Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 32,
-  "open": 5393,
-  "new_today": 58,
-  "removed_today": 101,
+  "days_with_success": 33,
+  "open": 5391,
+  "new_today": 51,
+  "removed_today": 56,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": true,
-      "count": 493,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "tyson",
@@ -26,9 +26,9 @@
       "name": "jbhunt",
       "employer": "J.B. Hunt",
       "ats": "workday",
-      "ok": true,
-      "count": 353,
-      "error": ""
+      "ok": false,
+      "count": 0,
+      "error": "RuntimeError: https://jbhunt.wd501.myworkdayjobs.com/wday/cxs/jbhunt/Careers/jobs: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "simmons",
@@ -74,9 +74,9 @@
       "name": "cvs",
       "employer": "CVS Health",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 84,
+      "error": ""
     },
     {
       "name": "centene",
@@ -131,7 +131,7 @@
       "employer": "AbbVie",
       "ats": "smartrecruiters",
       "ok": true,
-      "count": 2074,
+      "count": 2075,
       "error": ""
     }
   ]
