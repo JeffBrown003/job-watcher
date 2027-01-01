@@ -1,18 +1,18 @@
 {
-  "run_time": "2026-12-31T20:33:23Z",
+  "run_time": "2027-01-01T02:06:41Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 33,
-  "open": 5392,
-  "new_today": 12,
-  "removed_today": 13,
+  "days_with_success": 34,
+  "open": 5394,
+  "new_today": 17,
+  "removed_today": 17,
   "sources": [
     {
       "name": "walmart",
       "employer": "Walmart",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://walmart.wd504.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 493,
+      "error": ""
     },
     {
       "name": "tyson",
@@ -42,9 +42,9 @@
       "name": "arkbluecross",
       "employer": "Arkansas Blue Cross Blue Shield",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://arkbluecross.wd1.myworkdayjobs.com/wday/cxs/arkbluecross/ABCBS_External_Careers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 25,
+      "error": ""
     },
     {
       "name": "archildrens",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "oscar",
