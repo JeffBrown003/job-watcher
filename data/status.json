@@ -1,10 +1,10 @@
 {
-  "run_time": "2027-01-01T20:52:47Z",
+  "run_time": "2027-01-02T02:12:14Z",
   "first_run_date": "2026-11-29",
-  "days_with_success": 34,
-  "open": 5387,
-  "new_today": 2,
-  "removed_today": 7,
+  "days_with_success": 35,
+  "open": 5383,
+  "new_today": 4,
+  "removed_today": 8,
   "sources": [
     {
       "name": "walmart",
@@ -66,9 +66,9 @@
       "name": "mercy",
       "employer": "Mercy",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 13,
+      "error": ""
     },
     {
       "name": "cvs",
@@ -98,9 +98,9 @@
       "name": "davita",
       "employer": "DaVita",
       "ats": "workday",
-      "ok": false,
-      "count": 0,
-      "error": "RuntimeError: https://davita.wd1.myworkdayjobs.com/wday/cxs/davita/DKC_External/jobs: HTTP Error 429: Too Many Requests"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "oscar",
